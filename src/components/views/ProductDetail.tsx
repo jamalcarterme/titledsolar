@@ -1,4 +1,5 @@
 'use client';
+import type { Category, Product } from '@/types';
 import { MessageCircle, Minus, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -11,12 +12,12 @@ import { ProductCard } from '../cards';
 import { Empty, Modal, Spinner } from '../ui';
 import { Gallery } from '../ui/Gallery';
 
-export function ProductDetail({ slug }: { slug: string }) {
+export function ProductDetail({ slug, initial }: { slug: string; initial?: { products: Product[]; categories: Category[] } }) {
   const { branding } = useSite();
   const { data, loading } = useQuery(async () => {
     const [products, categories] = await Promise.all([api.products.list(), api.categories.list()]);
     return { products: products.filter((p) => p.published), categories };
-  });
+  }, initial);
   const [qty, setQty] = useState(1);
   const [quote, setQuote] = useState(false);
   const product = data?.products.find((p) => p.slug === slug);

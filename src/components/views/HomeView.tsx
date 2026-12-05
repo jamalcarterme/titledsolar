@@ -7,8 +7,8 @@ import { useQuery } from '@/hooks/useQuery';
 import { useSite } from '@/hooks/useSite';
 import { telLink } from '@/lib/format';
 import { api } from '@/services';
-import type { Project } from '@/types';
-import SlidingCarousel from '../motion/SlidingCarousel';
+import type { Category, Product, Project, Service } from '@/types';
+import Clip from '../motion/Clip';
 import Typewriter from '../motion/Typewriter';
 import { ProductCard, ProjectTile } from '../cards';
 import { ProjectModal } from '../ProjectModal';
@@ -72,20 +72,13 @@ const Head = ({ eyebrow, title, href, link }: { eyebrow: string; title: string; 
   </Reveal>
 );
 
-export function HomeView() {
+export function HomeView({ initial }: { initial?: { services: Service[]; products: Product[]; categories: Category[]; projects: Project[] } }) {
   const { content: c } = useSite();
   const { data, loading, error } = useQuery(async () => {
     const [services, products, categories, projects] = await Promise.all([api.services.list(), api.products.list(), api.categories.list(), api.projects.list()]);
     return { services, products, categories, projects };
-  });
+  }, initial);
   const [open, setOpen] = useState<Project | null>(null);
-  const [columns, setColumns] = useState<1 | 2 | 3>(1);
-  useEffect(() => {
-    const fit = () => setColumns(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
-    fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, []);
 
   return (
     <>
@@ -111,16 +104,27 @@ export function HomeView() {
             <div className="wrap">
               <Head eyebrow="Services" title={c.servicesHeading} href="/services" link="All services" />
               <p className="-mt-6 mb-8">{c.servicesIntro}</p>
-              <ol className="grid gap-x-12 md:grid-cols-2">
-                {data.services.slice(0, 6).map((s, i) => (
-                  <li key={s.id}>
-                    <Link href={`/services#${s.slug}`} className="group flex items-center gap-4 border-t border-slate-300 py-5">
-                      <span className="font-head text-sm font-bold text-orange">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="flex-1"><span className="block font-head font-semibold text-midnight">{s.title}</span><span className="text-sm">{s.summary}</span></span>
-                      <ArrowRight className="h-5 w-5 shrink-0 text-navy transition group-hover:translate-x-1" />
-                    </Link>
-                  </li>
-                ))}
+              <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {data.services.slice(0, 6).map((s, i) => {
+                  // A service plays the video of the project its photo comes from, if there is one.
+                  const video = data.projects.find((p) => p.images.includes(s.image))?.videos[0];
+                  return (
+                    <li key={s.id}>
+                      <Link href={`/services#${s.slug}`} className="card lift group flex h-full flex-col overflow-hidden">
+                        <div className="aspect-[4/3] overflow-hidden bg-mist">
+                          {video
+                            ? <Clip src={video} poster={s.image} className="h-full w-full transition duration-500 group-hover:scale-105" />
+                            : <Img src={s.image} alt={s.title} className="h-full w-full transition duration-500 group-hover:scale-105" />}
+                        </div>
+                        <div className="flex flex-1 items-start gap-3 p-4">
+                          <span className="font-head text-sm font-bold text-orange">{String(i + 1).padStart(2, '0')}</span>
+                          <span className="flex-1"><span className="block font-head font-semibold text-midnight">{s.title}</span><span className="text-sm">{s.summary}</span></span>
+                          <ArrowRight className="h-5 w-5 shrink-0 text-navy transition group-hover:translate-x-1" />
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           </section>
@@ -141,15 +145,11 @@ export function HomeView() {
           <section className="section bg-soft">
             <div className="wrap">
               <Head eyebrow="Installations" title="Featured projects" href="/projects" link="View portfolio" />
-              <SlidingCarousel
-                items={data.projects.filter((p) => p.featured)}
-                visible={columns}
-                intervalMs={3500}
-                keyExtractor={(p, i) => `${p.id}-${i}`}
-                showArrows
-                showDots
-                renderItem={(p) => <div className="h-72 px-2 pt-2"><ProjectTile project={p} onOpen={() => setOpen(p)} className="h-full" /></div>}
-              />
+              <div className="grid auto-rows-[240px] gap-4 md:grid-cols-3">
+                {data.projects.filter((p) => p.featured).slice(0, 3).map((p, i) => (
+                  <ProjectTile key={p.id} project={p} playVideo onOpen={() => setOpen(p)} className={i === 0 ? 'h-full md:col-span-2 md:row-span-2' : 'h-full'} />
+                ))}
+              </div>
             </div>
           </section>
         </>

@@ -1,5 +1,6 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
+import { landings } from '@/lib/landing';
 import { Facebook, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -105,7 +106,10 @@ export function Footer() {
           {b.email && <a className="block hover:text-sun" href={`mailto:${b.email}`}>{b.email}</a>}
         </address>
       </div>
-      <p className="wrap mt-10 border-t border-white/10 pt-6 text-xs text-slate-400">© {new Date().getFullYear()} {b.companyName} · <Link href={owner.href} className="underline hover:text-sun">{owner.label}</Link></p>
+      <nav aria-label="Popular services" className="wrap mt-10 flex flex-wrap gap-x-5 gap-y-2">
+        {landings.map((l) => <Link key={l.slug} href={`/${l.slug}`} className="hover:text-sun">{l.title}</Link>)}
+      </nav>
+      <p className="wrap mt-6 border-t border-white/10 pt-6 text-xs text-slate-400">© {new Date().getFullYear()} {b.companyName} · <Link href={owner.href} className="underline hover:text-sun">{owner.label}</Link></p>
     </footer>
   );
 }

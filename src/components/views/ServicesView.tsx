@@ -4,14 +4,15 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@/hooks/useQuery';
 import { useSite } from '@/hooks/useSite';
 import { api } from '@/services';
+import type { Service } from '@/types';
 import { EnquiryForm } from '../EnquiryForm';
 import { PageHero } from '../layout/PageHero';
 import { ContactCta } from '../sections';
 import { Empty, Img, Modal, Reveal, Spinner } from '../ui';
 
-export function ServicesView() {
+export function ServicesView({ initial }: { initial?: Service[] }) {
   const { content: c } = useSite();
-  const { data, loading } = useQuery(() => api.services.list());
+  const { data, loading } = useQuery(() => api.services.list(), initial);
   const [quote, setQuote] = useState('');
   useEffect(() => { if (data && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, [data]);
 

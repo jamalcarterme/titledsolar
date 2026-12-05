@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useSite } from '@/hooks/useSite';
 import { availabilityLabel, formatPrice, waLink } from '@/lib/format';
 import type { Product, Project } from '@/types';
+import Clip from './motion/Clip';
 import { EnquiryForm } from './EnquiryForm';
 import { Img, Modal } from './ui';
 
@@ -45,10 +46,12 @@ export function ProductCard({ product, category }: { product: Product; category?
   );
 }
 
-export function ProjectTile({ project, onOpen, className = '' }: { project: Project; onOpen(): void; className?: string }) {
+export function ProjectTile({ project, onOpen, className = '', playVideo }: { project: Project; onOpen(): void; className?: string; playVideo?: boolean }) {
   return (
     <button type="button" onClick={onOpen} className={`lift group relative block w-full overflow-hidden rounded-xl bg-midnight text-left ${className}`}>
-      <Img src={project.images[0]} alt={project.title} className="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" />
+      {playVideo && project.videos[0]
+        ? <Clip src={project.videos[0]} poster={project.images[0]} className="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" />
+        : <Img src={project.images[0]} alt={project.title} className="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" />}
       <span className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/30 to-transparent" />
       <span className="absolute inset-x-0 bottom-0 p-4 text-white">
         <span className="text-xs font-semibold text-sun">{project.category}</span>

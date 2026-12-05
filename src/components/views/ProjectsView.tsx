@@ -10,8 +10,8 @@ import { ProjectModal } from '../ProjectModal';
 import { ContactCta } from '../sections';
 import { Empty, Spinner } from '../ui';
 
-export function ProjectsView() {
-  const { data, loading } = useQuery(() => api.projects.list());
+export function ProjectsView({ initial }: { initial?: Project[] }) {
+  const { data, loading } = useQuery(() => api.projects.list(), initial);
   const [filter, setFilter] = useState('All');
   const [open, setOpen] = useState<Project | null>(null);
   const categories = ['All', ...Array.from(new Set(data?.map((p) => p.category)))];
