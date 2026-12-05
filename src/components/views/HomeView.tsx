@@ -1,21 +1,16 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { useQuery } from '@/hooks/useQuery';
+import { homeProducts, homeProjects, homeServices, type HomeMedia } from '@/lib/homeMedia';
 import { useSite } from '@/hooks/useSite';
-import { telLink } from '@/lib/format';
-import { api } from '@/services';
-import type { Category, Product, Project, Service } from '@/types';
+import { telLink, waLink } from '@/lib/format';
 import Clip from '../motion/Clip';
 import Typewriter from '../motion/Typewriter';
-import { Showcase } from '../Showcase';
-import { ProductCard, ProjectTile } from '../cards';
-import { ProjectModal } from '../ProjectModal';
 import { ContactCta, WhyChooseUs } from '../sections';
 import { BoltDivider, PanelGrid } from '../ui/Shapes';
-import { Img, Reveal, Spinner } from '../ui';
+import { Img, Reveal } from '../ui';
 
 const words = ['homes', 'offices', 'businesses', 'estates'];
 
@@ -73,14 +68,35 @@ const Head = ({ eyebrow, title, href, link }: { eyebrow: string; title: string; 
   </Reveal>
 );
 
-export function HomeView({ initial }: { initial?: { services: Service[]; products: Product[]; categories: Category[]; projects: Project[] } }) {
-  const { content: c } = useSite();
-  const { data, loading, error } = useQuery(async () => {
-    const [services, products, categories, projects] = await Promise.all([api.services.list(), api.products.list(), api.categories.list(), api.projects.list()]);
-    return { services, products, categories, projects };
-  }, initial);
-  const [open, setOpen] = useState<Project | null>(null);
+/** Three picture or video cards in a row. */
+function MediaRow({ items, enquire }: { items: HomeMedia[]; enquire?: boolean }) {
+  const { branding } = useSite();
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((m) => (
+        <li key={m.title} className="card lift group flex flex-col overflow-hidden">
+          <Link href={m.href} className="block aspect-[4/3] overflow-hidden bg-mist">
+            {m.video
+              ? <Clip src={m.video} poster={m.image} className="h-full w-full transition duration-500 group-hover:scale-105" />
+              : <Img src={m.image} alt={m.title} className="h-full w-full transition duration-500 group-hover:scale-105" />}
+          </Link>
+          <div className="flex flex-1 flex-col p-4">
+            <h3 className="font-semibold"><Link href={m.href}>{m.title}</Link></h3>
+            <p className="mt-1 text-sm">{m.text}</p>
+            {enquire && (
+              <a className="btn-primary btn-sm mt-4" target="_blank" rel="noreferrer" href={waLink(branding.whatsapp, `Hello Titled Solar, I am enquiring about: ${m.title}`)}>
+                <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
+export function HomeView() {
+  const { content: c } = useSite();
   return (
     <>
       <Hero />
@@ -97,69 +113,29 @@ export function HomeView({ initial }: { initial?: { services: Service[]; product
         </div>
       </section>
 
-      <Showcase />
+      <section className="section bg-mist">
+        <div className="wrap">
+          <Head eyebrow="Services" title={c.servicesHeading} href="/services" link="All services" />
+          <MediaRow items={homeServices} />
+        </div>
+      </section>
 
-      {loading && <Spinner />}
-      {error && <p role="alert" className="wrap py-10 text-red-600">{error}</p>}
-      {data && (
-        <>
-          <section className="section bg-mist">
-            <div className="wrap">
-              <Head eyebrow="Services" title={c.servicesHeading} href="/services" link="All services" />
-              <p className="-mt-6 mb-8">{c.servicesIntro}</p>
-              <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {data.services.slice(0, 6).map((s, i) => {
-                  // A service plays the video of the project its photo comes from, if there is one.
-                  const video = data.projects.find((p) => p.images.includes(s.image))?.videos[0];
-                  return (
-                    <li key={s.id}>
-                      <Link href={`/services#${s.slug}`} className="card lift group flex h-full flex-col overflow-hidden">
-                        <div className="aspect-[4/3] overflow-hidden bg-mist">
-                          {video
-                            ? <Clip src={video} poster={s.image} className="h-full w-full transition duration-500 group-hover:scale-105" />
-                            : <Img src={s.image} alt={s.title} className="h-full w-full transition duration-500 group-hover:scale-105" />}
-                        </div>
-                        <div className="flex flex-1 items-start gap-3 p-4">
-                          <span className="font-head text-sm font-bold text-orange">{String(i + 1).padStart(2, '0')}</span>
-                          <span className="flex-1"><span className="block font-head font-semibold text-midnight">{s.title}</span><span className="text-sm">{s.summary}</span></span>
-                          <ArrowRight className="h-5 w-5 shrink-0 text-navy transition group-hover:translate-x-1" />
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </section>
+      <section className="section">
+        <div className="wrap">
+          <Head eyebrow="Products" title="Featured equipment" href="/products" link="Full catalogue" />
+          <MediaRow items={homeProducts} enquire />
+        </div>
+      </section>
 
-          <section className="section">
-            <div className="wrap">
-              <Head eyebrow="Products" title="Featured equipment" href="/products" link="Full catalogue" />
-              <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:grid lg:grid-cols-4 lg:px-0">
-                {data.products.filter((p) => p.published && p.featured).slice(0, 4).map((p) => (
-                  <div key={p.id} className="flex w-72 shrink-0 snap-start [&>*]:w-full lg:w-auto">
-                    <ProductCard product={p} category={data.categories.find((x) => x.id === p.categoryId)?.name} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+      <section className="section bg-soft">
+        <div className="wrap">
+          <Head eyebrow="Installations" title="Featured projects" href="/projects" link="View portfolio" />
+          <MediaRow items={homeProjects} />
+        </div>
+      </section>
 
-          <section className="section bg-soft">
-            <div className="wrap">
-              <Head eyebrow="Installations" title="Featured projects" href="/projects" link="View portfolio" />
-              <div className="grid auto-rows-[240px] gap-4 md:grid-cols-3">
-                {data.projects.filter((p) => p.featured).slice(0, 3).map((p, i) => (
-                  <ProjectTile key={p.id} project={p} playVideo onOpen={() => setOpen(p)} className={i === 0 ? 'h-full md:col-span-2 md:row-span-2' : 'h-full'} />
-                ))}
-              </div>
-            </div>
-          </section>
-        </>
-      )}
       <WhyChooseUs />
       <ContactCta />
-      <ProjectModal project={open} onClose={() => setOpen(null)} />
     </>
   );
 }
