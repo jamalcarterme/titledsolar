@@ -23,7 +23,7 @@ export function ProductsScreen() {
       title="Products" noun="Product" resource={api.products} schema={productSchema} searchText={(p) => p.name}
       filter={{ label: 'Category', options, test: (p, v) => p.categoryId === v }}
       blank={{ name: '', categoryId: '', summary: '', description: '', price: null, availability: 'on_request', stock: 0, images: [], specs: [], published: false, featured: false, seoTitle: '', seoDescription: '', views: 0 }}
-      prepare={(v) => ({ ...v, slug: v.slug || `${slugify(v.name)}${v.id ? '' : `-${Date.now().toString(36).slice(-4)}`}` })}
+      prepare={(v, old) => ({ ...v, slug: old?.slug ?? `${slugify(v.name)}-${Date.now().toString(36).slice(-4)}` })}
       columns={[
         { header: 'Product', cell: (p) => <Named image={p.images[0]} name={p.name} /> },
         { header: 'Price', cell: (p) => formatPrice(p.price) },
@@ -59,7 +59,7 @@ export function CategoriesScreen() {
   return (
     <ResourceManager<Category>
       title="Categories" noun="Category" resource={api.categories} schema={categorySchema} searchText={(c) => c.name}
-      blank={{ name: '', description: '', image: '' }} prepare={(v) => ({ ...v, slug: v.slug || slugify(v.name) })}
+      blank={{ name: '', description: '', image: '' }} prepare={(v, old) => ({ ...v, slug: old?.slug ?? slugify(v.name) })}
       columns={[{ header: 'Category', cell: (c) => <Named image={c.image} name={c.name} /> }, { header: 'Description', cell: (c) => c.description }]}
       fields={[{ name: 'name', label: 'Name' }, { name: 'description', label: 'Description', type: 'textarea' }, { name: 'image', label: 'Image', type: 'image' }]}
     />
@@ -97,7 +97,7 @@ export function ServicesScreen() {
     <ResourceManager<Service>
       title="Services" noun="Service" resource={api.services} schema={serviceSchema} searchText={(s) => s.title}
       blank={{ title: '', summary: '', description: '', points: [], image: '' }}
-      prepare={(v) => ({ ...v, slug: v.slug || slugify(v.title), points: v.points.map((x: string) => x.trim()).filter(Boolean) })}
+      prepare={(v, old) => ({ ...v, slug: old?.slug ?? slugify(v.title), points: v.points.map((x: string) => x.trim()).filter(Boolean) })}
       columns={[{ header: 'Service', cell: (s) => <Named image={s.image} name={s.title} /> }, { header: 'Summary', cell: (s) => s.summary }]}
       fields={[
         { name: 'title', label: 'Title' }, { name: 'summary', label: 'Summary' }, { name: 'description', label: 'Description', type: 'textarea' },

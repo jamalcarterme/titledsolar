@@ -15,7 +15,7 @@ import { FormFields, type FieldDef } from './FormFields';
 interface Props<T extends Entity> {
   title: string; noun: string; resource: Resource<T>; schema: ZodTypeAny; fields: FieldDef[]; blank: FieldValues;
   columns: Column<T>[]; searchText(row: T): string; filter?: Filter<T>;
-  prepare?(values: FieldValues): FieldValues;
+  prepare?(values: FieldValues, existing?: T): FieldValues;
   rowActions?(row: T, update: (patch: Partial<T>) => void): ReactNode;
 }
 
@@ -46,7 +46,7 @@ export function ResourceManager<T extends Entity>({ title, noun, resource, schem
   };
 
   const save = async (values: FieldValues) => {
-    const payload = (prepare ? prepare(values) : values) as Partial<T>;
+    const payload = (prepare ? prepare(values, editing === 'new' || !editing ? undefined : editing) : values) as Partial<T>;
     const ok = await run(
       () => (editing === 'new' ? resource.create(payload as Omit<T, 'id' | 'createdAt'>) : resource.update((editing as T).id, payload)),
       `${noun} saved`,

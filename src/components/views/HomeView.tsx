@@ -11,6 +11,7 @@ import type { Project } from '@/types';
 import { ProductCard, ProjectTile } from '../cards';
 import { ProjectModal } from '../ProjectModal';
 import { ContactCta, WhyChooseUs } from '../sections';
+import { BoltDivider, PanelGrid, SunArc } from '../ui/Shapes';
 import { Img, Reveal, Spinner } from '../ui';
 
 const words = ['homes', 'offices', 'businesses', 'estates'];
@@ -28,7 +29,9 @@ function Hero() {
         <video key={c.heroVideo} className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden" autoPlay muted loop playsInline poster={c.heroImage} src={c.heroVideo} onError={() => setFailed(true)} />
       )}
       <div className="absolute inset-0 -z-10 bg-midnight/70 lg:bg-gradient-to-r lg:from-midnight lg:via-midnight/65 lg:to-midnight/10" />
-      <div className="wrap flex min-h-[78vh] flex-col justify-center py-16">
+      <PanelGrid className="absolute right-4 top-6 w-28 text-sun opacity-40 md:right-12 md:w-64" />
+      <BoltDivider />
+      <div className="wrap relative flex min-h-[78vh] flex-col justify-center py-16">
         <Reveal className="max-w-2xl">
           <p className="mb-4 flex h-6 items-center gap-1.5 text-sm font-semibold uppercase tracking-widest text-sun">
             Power for
@@ -73,7 +76,10 @@ export function HomeView() {
             <p className="mt-5 text-lg">{c.aboutBody}</p>
             <Link href="/about" className="btn-navy mt-7">About us</Link>
           </Reveal>
-          <Reveal delay={0.1}><Img src={c.aboutImage} alt="Inverter and battery installation" className="aspect-[4/3] w-full rounded-2xl" /></Reveal>
+          <Reveal delay={0.1} className="relative pt-10">
+            <SunArc className="absolute right-6 top-0 w-40 text-sun" />
+            <Img src={c.aboutImage} alt="Inverter and battery installation" className="clip-corner relative aspect-[4/3] w-full" />
+          </Reveal>
         </div>
       </section>
 

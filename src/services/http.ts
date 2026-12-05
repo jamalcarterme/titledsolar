@@ -13,6 +13,7 @@ export async function http<T>(path: string, init: RequestInit = {}): Promise<T> 
   });
   if (!res.ok) {
     const body = await res.json().catch(() => null);
+    if (res.status === 401 && path !== '/auth/login') window.dispatchEvent(new Event('titled:unauthorized'));
     throw new ApiError(body?.message ?? `Request failed (${res.status})`, res.status);
   }
   return (res.status === 204 ? undefined : await res.json()) as T;

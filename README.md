@@ -1,13 +1,13 @@
 # Titled Solar: frontend
 
-Next.js 14 (App Router), TypeScript, Tailwind CSS. Frontend only; there is no backend.
+Next.js 14 (App Router), TypeScript, Tailwind CSS. The API is a separate codebase, `titled-solar-api` (see its README for setup and deployment).
 
 ## Run
 Requires Node 18.17+ and internet access (packages and Google Fonts).
 
 ```bash
 npm install
-cp .env.example .env.local   # leave NEXT_PUBLIC_API_URL empty for demo mode
+cp .env.example .env.local   # uses the live backend; empty NEXT_PUBLIC_API_URL = demo mode
 npm run dev                  # http://localhost:3000, admin at /admin/login
 npm run typecheck && npm run build
 ```
@@ -41,21 +41,5 @@ public           logo crops, photos, videos
 ## No cart
 The brief both asked for a cart page/cart state and forbade a cart. The no-cart rule was followed: `/cart` only explains the enquiry process. Zustand holds auth, toast and site content state.
 
-## Backend integration
-Set `NEXT_PUBLIC_API_URL`. Calls then use this contract (`src/services/index.ts`); shapes are in `src/types`.
-
-| Resource | Endpoints |
-|---|---|
-| products, categories, projects, services, messages | `GET /x`, `POST /x`, `PATCH /x/:id`, `DELETE /x/:id` |
-| content, branding | `GET`, `PUT` |
-| media | `POST /media` (multipart `file`) returns `{ url }` |
-| auth | `POST /auth/login` returns `{ token, user }`, `POST /auth/logout` |
-| analytics | `GET /analytics` |
-
-The backend must:
-- Use an httpOnly session cookie and enable CORS with credentials.
-- Authorise every request. The frontend route guard is only a convenience.
-- Allow the public to create messages but not list them, and hide unpublished products from the public.
-- Validate and rate-limit input, and generate unique slugs.
-
-Server-side SEO metadata and product pages currently read seed data. Switch `generateMetadata` to fetch from the API.
+## Backend
+Uses `https://titledsolar.onrender.com` by default through the `/api` proxy. Override with `BACKEND_URL`. For local development against the live API, add `http://localhost:3000` to the API's `CLIENT_ORIGIN`, or sign-in and forms will be refused. New products use generic page metadata until `generateMetadata` is switched to the API.

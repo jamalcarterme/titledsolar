@@ -15,6 +15,8 @@ export const useAuth = create<AuthState>()(
         try { await api.auth.logout(); } finally { set({ session: null }); }
       },
     }),
-    { name: 'titled:session', storage: createJSONStorage(() => sessionStorage) },
+    { name: 'titled:session', storage: createJSONStorage(() => localStorage) },
   ),
 );
+
+if (typeof window !== 'undefined') window.addEventListener('titled:unauthorized', () => useAuth.setState({ session: null }));

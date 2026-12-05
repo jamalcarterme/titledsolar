@@ -21,6 +21,8 @@ export function ProductDetail({ slug }: { slug: string }) {
   const [quote, setQuote] = useState(false);
   const product = data?.products.find((p) => p.slug === slug);
 
+  const productId = product?.id;
+  useEffect(() => { if (productId) void api.trackView(productId); }, [productId]);
   useEffect(() => { if (product?.seoTitle) document.title = product.seoTitle; }, [product]);
 
   if (loading) return <Spinner label="Loading product" />;

@@ -1,7 +1,8 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 import { Field } from '@/components/ui';
@@ -12,7 +13,9 @@ import { useAuth } from '@/store/auth';
 export default function LoginPage() {
   const router = useRouter();
   const login = useAuth((s) => s.login);
+  const session = useAuth((s) => s.session);
   const [error, setError] = useState('');
+  useEffect(() => { if (session) router.replace('/admin/dashboard'); }, [session, router]);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof loginSchema>>({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
   const submit = handleSubmit(async ({ email, password }) => {
     try { setError(''); await login(email, password); router.replace('/admin/dashboard'); }
@@ -29,6 +32,7 @@ export default function LoginPage() {
         <Field label="Password" error={errors.password?.message}><input className="input" type="password" autoComplete="current-password" {...register('password')} /></Field>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <button className="btn-primary w-full" disabled={isSubmitting}>{isSubmitting ? 'Signing in…' : 'Sign in'}</button>
+        <Link href="/" className="block text-center text-sm text-electric">Back to website</Link>
       </form>
     </main>
   );

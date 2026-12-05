@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSite } from '@/hooks/useSite';
 import { telLink, waLink } from '@/lib/format';
 import { Reveal } from './ui';
+import { PanelGrid, SunArc } from './ui/Shapes';
 
 const reasons = [
   [Wrench, 'Hands-on installation', 'Our work covers mounting, wiring, protection and commissioning.'],
@@ -35,8 +36,10 @@ export function WhyChooseUs() {
 export function ContactCta() {
   const { branding: b, content: c } = useSite();
   return (
-    <section className="bg-navy py-14 md:py-20">
-      <Reveal className="wrap flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+    <section className="relative overflow-hidden bg-navy py-14 md:py-20">
+      <SunArc className="absolute -bottom-px right-4 w-48 text-sun opacity-25 md:w-80" />
+      <PanelGrid className="absolute -left-10 -top-6 w-48 text-electric opacity-30" />
+      <Reveal className="wrap relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         <div className="max-w-xl"><h2 className="h2 !text-white">{c.ctaHeading}</h2><p className="mt-3 text-slate-200">{c.ctaText}</p></div>
         <div className="flex flex-wrap gap-3">
           <Link href="/contact" className="btn-primary">Request a Quote</Link>

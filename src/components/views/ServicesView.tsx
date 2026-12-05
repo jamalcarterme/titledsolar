@@ -23,7 +23,7 @@ export function ServicesView() {
       {data?.map((s, i) => (
         <section key={s.id} id={s.slug} className={`scroll-mt-20 py-12 md:py-16 ${i % 2 ? 'bg-mist' : ''}`}>
           <Reveal className="wrap grid items-center gap-8 lg:grid-cols-2">
-            <Img src={s.image} alt={s.title} className={`aspect-[4/3] w-full rounded-2xl ${i % 2 ? 'lg:order-2' : ''}`} />
+            <Img src={s.image} alt={s.title} className={`clip-corner aspect-[4/3] w-full ${i % 2 ? 'lg:order-2' : ''}`} />
             <div>
               <h2 className="h2">{s.title}</h2>
               <p className="mt-4">{s.description}</p>

@@ -41,6 +41,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   useEffect(() => { if (ready && !session) router.replace('/admin/login'); }, [ready, session, router]);
   useEffect(() => {
     setBell(false);
+    if (session) api.auth.check().catch(() => undefined);
     if (session) api.messages.list().then((m) => setUnread(m.filter((x) => x.status === 'new'))).catch(() => setUnread([]));
   }, [path, session]);
 

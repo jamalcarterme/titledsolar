@@ -2,6 +2,7 @@
 import { Download, Eye, Mail, Package, PackageCheck, PackageX, Tags, Trash2, CheckCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { env } from '@/config/env';
 import { useQuery } from '@/hooks/useQuery';
 import { formatDate, telLink, waLink } from '@/lib/format';
 import { api } from '@/services';
@@ -11,7 +12,7 @@ import { ConfirmDialog, Modal, Spinner } from '../ui';
 import { DataTable, IconButton } from './DataTable';
 
 const Title = ({ children }: { children: string }) => <h1 className="mb-5 text-2xl font-bold">{children}</h1>;
-const Sample = () => <span className="rounded bg-sun/25 px-2 py-0.5 text-xs font-semibold text-midnight">Sample data</span>;
+const Sample = () => !env.useMocks ? null : <span className="rounded bg-sun/25 px-2 py-0.5 text-xs font-semibold text-midnight">Sample data</span>;
 
 function Bars({ title, items }: { title: string; items: { label: string; value: number }[] }) {
   const max = Math.max(1, ...items.map((i) => i.value));
@@ -44,7 +45,7 @@ export function Dashboard() {
   const stats = [
     ['Total products', products.length, Package], ['Published', products.filter((p) => p.published).length, PackageCheck],
     ['Out of stock', products.filter((p) => p.availability === 'out_of_stock').length, PackageX], ['Categories', categories.length, Tags],
-    ['Product views (sample)', analytics.views.reduce((s, v) => s + v.value, 0), Eye], ['Enquiries', messages.length, Mail],
+    [env.useMocks ? 'Product views (sample)' : 'Product views (7 days)', analytics.views.reduce((s, v) => s + v.value, 0), Eye], ['Enquiries', messages.length, Mail],
   ] as const;
   const activity = [
     ...messages.map((m) => ({ id: m.id, at: m.createdAt, text: `Enquiry from ${m.name}: ${m.subject}` })),
@@ -78,7 +79,7 @@ export function Analytics() {
   return (
     <>
       <Title>Analytics</Title>
-      <p className="-mt-3 mb-5 text-sm">Illustrative figures only. Real tracking needs the backend or an analytics provider.</p>
+      <p className="-mt-3 mb-5 text-sm">{env.useMocks ? 'Illustrative figures only.' : 'Product views and enquiries recorded by your website.'}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         <Bars title="Product views by day" items={data.analytics.views} />
         <Bars title="Most viewed products" items={data.top} />

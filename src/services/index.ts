@@ -90,6 +90,10 @@ export const api = {
   messages: resource<Message>('messages', seed.messages),
   content: singleton<SiteContent>('content', seed.content),
   branding: singleton<Branding>('branding', seed.branding),
+  /** Counts a product page view (live mode only). */
+  async trackView(id: string): Promise<void> {
+    if (!env.useMocks) await http(`/products/${id}/view`, { method: 'POST' }).catch(() => undefined);
+  },
   analytics: {
     async get(): Promise<typeof seed.sampleAnalytics> {
       return env.useMocks ? seed.sampleAnalytics : http('/analytics');
@@ -99,9 +103,17 @@ export const api = {
     /** Returns a URL for the uploaded file. */
     async upload(file: File): Promise<string> {
       if (!env.useMocks) {
+        // The API signs the request; the file goes straight to Cloudinary.
+        const resourceType = file.type.startsWith('video/') ? 'video' : 'image';
+        const maxMb = resourceType === 'video' ? 100 : 10;
+        if (file.size > maxMb * 1024 * 1024) throw new Error(`File is too large (max ${maxMb} MB)`);
+        const { url, fields } = await http<{ url: string; fields: Record<string, string | number> }>('/media/signature', { method: 'POST', body: JSON.stringify({ resourceType }) });
         const body = new FormData();
+        Object.entries(fields).forEach(([k, v]) => body.append(k, String(v)));
         body.append('file', file);
-        return (await http<{ url: string }>('/media', { method: 'POST', body })).url;
+        const res = await fetch(url, { method: 'POST', body });
+        if (!res.ok) throw new Error('Upload failed');
+        return ((await res.json()) as { secure_url: string }).secure_url;
       }
       if (file.type.startsWith('video/')) return `${URL.createObjectURL(file)}#video`; // demo: this tab only
       if (file.size > 200_000) return shrinkImage(file);
@@ -114,6 +126,10 @@ export const api = {
       if (!env.useMocks) return http<Session>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
       await delay(400);
       return { token: 'demo-session', user: { name: 'Demo Admin', email } };
+    },
+    /** Rejects with a 401 (which signs the user out) if the server session has ended. */
+    async check(): Promise<void> {
+      if (!env.useMocks) await http('/auth/me');
     },
     async logout(): Promise<void> {
       if (!env.useMocks) await http<void>('/auth/logout', { method: 'POST' });
