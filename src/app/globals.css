@@ -35,3 +35,61 @@ h1, h2, h3, h4 { @apply font-head text-midnight; }
   html { scroll-behavior: auto; }
   .ring-icon, .ring-wave { animation: none; }
 }
+
+/* Button animations, matching the NMC Technology site: a ringing shake with a pause,
+   which stops on hover, focus or press, and a slight grow on hover. */
+@keyframes cta-ring {
+  0%, 18%, 100% { transform: translateX(0) rotate(0deg); }
+  2% { transform: translateX(-1px) rotate(-2.5deg); }
+  4% { transform: translateX(1px) rotate(2.5deg); }
+  6% { transform: translateX(-1px) rotate(-2.2deg); }
+  8% { transform: translateX(1px) rotate(2.2deg); }
+  10% { transform: translateX(-0.5px) rotate(-1.5deg); }
+  12% { transform: translateX(0.5px) rotate(1.5deg); }
+  14% { transform: translateX(0) rotate(-0.7deg); }
+  16% { transform: translateX(0) rotate(0.7deg); }
+}
+.btn, .btn-primary, .btn-navy, .btn-outline, .btn-danger { transition-duration: .2s; }
+:is(.btn, .btn-primary, .btn-navy, .btn-outline, .btn-danger):not(:disabled) {
+  transform-origin: 50% 50%;
+  animation: cta-ring 3.2s ease-in-out 1.2s infinite;
+}
+:is(.btn, .btn-primary, .btn-navy, .btn-outline, .btn-danger):nth-of-type(even):not(:disabled) { animation-delay: 1.9s; }
+:is(.btn, .btn-primary, .btn-navy, .btn-outline, .btn-danger):not(:disabled):is(:hover, :focus-visible, :active) {
+  animation: none;
+}
+:is(.btn, .btn-primary, .btn-navy, .btn-outline, .btn-danger):not(:disabled):hover { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .btn-primary, .btn-navy, .btn-outline, .btn-danger) { animation: none !important; transform: none !important; }
+}
+
+/* Shaking icons, card lift, hero drift, welcome screen and scroll arrow (from the NMC site). */
+.cta-shake { transform-origin: 50% 50%; animation: cta-ring 3.2s ease-in-out 1.2s infinite; }
+.cta-shake-b { animation-delay: 1.9s; }
+
+.lift { transition: transform .4s, box-shadow .4s; }
+.lift:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgb(var(--orange) / .28); }
+
+@keyframes bg-drift { from { transform: scale(1.06) translate3d(-1.5%, 0, 0); } to { transform: scale(1.16) translate3d(1.5%, -1.5%, 0); } }
+.animate-bg-drift { animation: bg-drift 16s ease-in-out infinite alternate; }
+
+#pre { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #fff; transition: opacity .6s, visibility .6s; }
+#pre .pre-box { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; }
+#pre.off { opacity: 0; visibility: hidden; pointer-events: none; }
+#pre img { height: 120px; width: auto; animation: pre-pulse 1.2s infinite; }
+#pre i { display: block; margin-top: 30px; width: 160px; height: 4px; background: linear-gradient(90deg, transparent, rgb(var(--orange)), transparent); animation: pre-sweep 1s infinite; }
+@keyframes pre-sweep { 0% { transform: translateX(-80px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(80px); opacity: 0; } }
+@keyframes pre-pulse { 50% { transform: scale(1.08); filter: drop-shadow(0 0 20px rgb(var(--orange))); } }
+
+.hint-down, .hint-up { animation: cta-ring 3s ease-in-out infinite, hint-bob 1.4s ease-in-out infinite; }
+.hint-down svg { animation: hint-down 1.2s ease-in-out infinite; }
+.hint-up svg { animation: hint-up 1.2s ease-in-out infinite; }
+@keyframes hint-bob { 50% { margin-bottom: 8px; } }
+@keyframes hint-down { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@keyframes hint-up { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-shake, .animate-bg-drift, .hint-down, .hint-up, .hint-down svg, .hint-up svg, #pre img, #pre i { animation: none !important; }
+  .lift, .lift:hover { transition: none; transform: none; }
+}

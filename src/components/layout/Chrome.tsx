@@ -1,6 +1,6 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Facebook, LayoutDashboard, LogIn, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Facebook, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -28,8 +28,8 @@ function useOwnerLink() {
   const [mounted, setMounted] = useState(false); // avoids a server/client render mismatch
   useEffect(() => setMounted(true), []);
   return mounted && session
-    ? { href: '/admin/dashboard', label: 'Dashboard', Icon: LayoutDashboard }
-    : { href: '/admin/login', label: 'Login', Icon: LogIn };
+    ? { href: '/admin/dashboard', label: 'Dashboard' }
+    : { href: '/admin/login', label: 'Login' };
 }
 
 export function Header() {
@@ -51,10 +51,10 @@ export function Header() {
             </Link>
           ))}
           <a className="btn-primary" href={telLink(branding.phone)}><Phone className="h-4 w-4" /> {branding.phone}</a>
-          <Link href={owner.href} className="btn-outline !px-3" aria-label={owner.label} title={owner.label}><owner.Icon className="h-4 w-4" /><span className="hidden xl:inline">{owner.label}</span></Link>
+          <Link href={owner.href} className="btn-outline !px-3">{owner.label}</Link>
         </nav>
         <div className="flex items-center gap-1 lg:hidden">
-        <Link href={owner.href} className="rounded-lg p-2 text-navy" aria-label={owner.label}><owner.Icon className="h-5 w-5" /></Link>
+        <Link href={owner.href} className="rounded-lg p-2 text-sm font-semibold text-navy">{owner.label}</Link>
         <button type="button" className="rounded-lg p-2" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
@@ -66,7 +66,7 @@ export function Header() {
             <div className="wrap flex flex-col py-2">
               {publicNav.map((n) => <Link key={n.href} href={n.href} className={`border-b border-slate-100 py-3 font-medium ${active(n.href) ? 'text-orange' : 'text-midnight'}`}>{n.label}</Link>)}
               <a className="btn-primary my-3" href={telLink(branding.phone)}><Phone className="h-4 w-4" /> Call {branding.phone}</a>
-              <Link href={owner.href} className="btn-outline mb-3"><owner.Icon className="h-4 w-4" /> {owner.label}</Link>
+              <Link href={owner.href} className="btn-outline mb-3">{owner.label}</Link>
             </div>
           </motion.nav>
         )}

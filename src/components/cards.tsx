@@ -27,7 +27,7 @@ export function ProductActions({ product, showView = true }: { product: Product;
 
 export function ProductCard({ product, category }: { product: Product; category?: string }) {
   return (
-    <article className="card group flex flex-col overflow-hidden">
+    <article className="card lift group flex flex-col overflow-hidden">
       <Link href={`/products/${product.slug}`} className="block aspect-[4/3] overflow-hidden bg-mist">
         <Img src={product.images[0]} alt={product.name} className="h-full w-full transition duration-500 group-hover:scale-105" />
       </Link>
@@ -47,7 +47,7 @@ export function ProductCard({ product, category }: { product: Product; category?
 
 export function ProjectTile({ project, onOpen, className = '' }: { project: Project; onOpen(): void; className?: string }) {
   return (
-    <button type="button" onClick={onOpen} className={`group relative block w-full overflow-hidden rounded-xl bg-midnight text-left ${className}`}>
+    <button type="button" onClick={onOpen} className={`lift group relative block w-full overflow-hidden rounded-xl bg-midnight text-left ${className}`}>
       <Img src={project.images[0]} alt={project.title} className="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" />
       <span className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/30 to-transparent" />
       <span className="absolute inset-x-0 bottom-0 p-4 text-white">

@@ -2,16 +2,18 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Phone } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@/hooks/useQuery';
 import { useSite } from '@/hooks/useSite';
 import { telLink } from '@/lib/format';
 import { api } from '@/services';
 import type { Project } from '@/types';
+import SlidingCarousel from '../motion/SlidingCarousel';
+import Typewriter from '../motion/Typewriter';
 import { ProductCard, ProjectTile } from '../cards';
 import { ProjectModal } from '../ProjectModal';
 import { ContactCta, WhyChooseUs } from '../sections';
-import { BoltDivider, PanelGrid, SunArc } from '../ui/Shapes';
+import { BoltDivider, PanelGrid } from '../ui/Shapes';
 import { Img, Reveal, Spinner } from '../ui';
 
 const words = ['homes', 'offices', 'businesses', 'estates'];
@@ -22,9 +24,21 @@ function Hero() {
   const [failed, setFailed] = useState(false);
   useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % words.length), 2600); return () => clearInterval(t); }, []);
   useEffect(() => setFailed(false), [c.heroVideo]);
+  // Type after the welcome screen, and again each time the hero scrolls back into view.
+  const hero = useRef<HTMLElement>(null);
+  const [ready, setReady] = useState(false);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const on = () => setReady(true);
+    if (document.documentElement.hasAttribute('data-pre-done')) on();
+    window.addEventListener('titled:pre-done', on);
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    if (hero.current) io.observe(hero.current);
+    return () => { window.removeEventListener('titled:pre-done', on); io.disconnect(); };
+  }, []);
   return (
-    <section className="relative isolate overflow-hidden bg-midnight">
-      <Img src={c.heroImage} alt="" eager className="absolute inset-0 -z-20 h-full w-full" />
+    <section ref={hero} className="relative isolate overflow-hidden bg-midnight">
+      <Img src={c.heroImage} alt="" eager className="animate-bg-drift absolute inset-0 -z-20 h-full w-full" />
       {c.heroVideo && !failed && (
         <video key={c.heroVideo} className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden" autoPlay muted loop playsInline poster={c.heroImage} src={c.heroVideo} onError={() => setFailed(true)} />
       )}
@@ -39,8 +53,8 @@ function Hero() {
               <motion.span key={i} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }}>{words[i]}</motion.span>
             </AnimatePresence>
           </p>
-          <h1 className="text-4xl font-extrabold leading-tight !text-white md:text-6xl">{c.heroHeading}</h1>
-          <p className="mt-5 max-w-lg text-lg text-slate-200">{c.heroDescription}</p>
+          <h1 className="text-4xl font-extrabold leading-tight !text-white md:text-6xl"><Typewriter active={ready && inView} text={c.heroHeading} delay={300} speed={40} /></h1>
+          <Typewriter as="p" active={ready && inView} text={c.heroDescription} delay={300 + c.heroHeading.length * 40} speed={14} className="mt-5 block max-w-lg text-lg text-slate-200" />
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/products" className="btn-primary">Browse products <ArrowRight className="h-4 w-4" /></Link>
             <a href={telLink(branding.phone)} className="btn-outline"><Phone className="h-4 w-4" /> Call us</a>
@@ -65,6 +79,13 @@ export function HomeView() {
     return { services, products, categories, projects };
   });
   const [open, setOpen] = useState<Project | null>(null);
+  const [columns, setColumns] = useState<1 | 2 | 3>(1);
+  useEffect(() => {
+    const fit = () => setColumns(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
 
   return (
     <>
@@ -76,8 +97,7 @@ export function HomeView() {
             <p className="mt-5 text-lg">{c.aboutBody}</p>
             <Link href="/about" className="btn-navy mt-7">About us</Link>
           </Reveal>
-          <Reveal delay={0.1} className="relative pt-10">
-            <SunArc className="absolute right-6 top-0 w-40 text-sun" />
+          <Reveal delay={0.1} className="relative">
             <Img src={c.aboutImage} alt="Inverter and battery installation" className="clip-corner relative aspect-[4/3] w-full" />
           </Reveal>
         </div>
@@ -121,11 +141,15 @@ export function HomeView() {
           <section className="section bg-soft">
             <div className="wrap">
               <Head eyebrow="Installations" title="Featured projects" href="/projects" link="View portfolio" />
-              <div className="grid auto-rows-[240px] gap-4 md:grid-cols-3">
-                {data.projects.filter((p) => p.featured).slice(0, 3).map((p, i) => (
-                  <ProjectTile key={p.id} project={p} onOpen={() => setOpen(p)} className={i === 0 ? 'h-full md:col-span-2 md:row-span-2' : 'h-full'} />
-                ))}
-              </div>
+              <SlidingCarousel
+                items={data.projects.filter((p) => p.featured)}
+                visible={columns}
+                intervalMs={3500}
+                keyExtractor={(p, i) => `${p.id}-${i}`}
+                showArrows
+                showDots
+                renderItem={(p) => <div className="h-72 px-2 pt-2"><ProjectTile project={p} onOpen={() => setOpen(p)} className="h-full" /></div>}
+              />
             </div>
           </section>
         </>

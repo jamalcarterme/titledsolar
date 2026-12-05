@@ -22,7 +22,7 @@ export function WhyChooseUs() {
           {reasons.map(([Icon, title, text], i) => (
             <li key={title}>
               <Reveal delay={i * 0.05} className="flex gap-4 py-5">
-                <Icon className="h-6 w-6 shrink-0 text-orange" />
+                <Icon className={`cta-shake h-6 w-6 shrink-0 text-orange ${i % 2 ? 'cta-shake-b' : ''}`} />
                 <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm">{text}</p></div>
               </Reveal>
             </li>
