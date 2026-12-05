@@ -10,6 +10,7 @@ import { api } from '@/services';
 import type { Category, Product, Project, Service } from '@/types';
 import Clip from '../motion/Clip';
 import Typewriter from '../motion/Typewriter';
+import { Showcase } from '../Showcase';
 import { ProductCard, ProjectTile } from '../cards';
 import { ProjectModal } from '../ProjectModal';
 import { ContactCta, WhyChooseUs } from '../sections';
@@ -95,6 +96,8 @@ export function HomeView({ initial }: { initial?: { services: Service[]; product
           </Reveal>
         </div>
       </section>
+
+      <Showcase />
 
       {loading && <Spinner />}
       {error && <p role="alert" className="wrap py-10 text-red-600">{error}</p>}
