@@ -2,7 +2,7 @@ import { BarChart3, FileText, FolderKanban, LayoutDashboard, Mail, Package, Sett
 
 export const publicNav = [
   { href: '/', label: 'Home' }, { href: '/about', label: 'About' }, { href: '/products', label: 'Products' },
-  { href: '/services', label: 'Services' }, { href: '/projects', label: 'Projects' }, { href: '/contact', label: 'Contact' },
+  { href: '/services', label: 'Services' }, { href: '/load-calculator', label: 'Load Calculator' }, { href: '/projects', label: 'Projects' }, { href: '/contact', label: 'Contact' },
 ];
 
 export const adminNav = [

@@ -124,8 +124,8 @@ export function LoadCalculator() {
                       <button type="button" aria-label="More" className="rounded border p-2" onClick={() => edit(r.key, { qty: r.qty + 1 })}><Plus className="h-3.5 w-3.5" /></button>
                     </div>
                   </div>
-                  <label>Watts each<input className="input mt-1" inputMode="numeric" value={r.watts} onChange={(e) => edit(r.key, { watts: num(e.target.value) })} /></label>
-                  <label>Hours a day<input className="input mt-1" inputMode="decimal" value={r.hours} onChange={(e) => edit(r.key, { hours: Math.min(24, num(e.target.value)) })} /></label>
+                  <label>Watts each<input className="input mt-1" inputMode="numeric" value={r.watts || ''} placeholder="0" onChange={(e) => edit(r.key, { watts: num(e.target.value) })} /></label>
+                  <label>Hours a day<input className="input mt-1" inputMode="decimal" value={r.hours || ''} placeholder="0" onChange={(e) => edit(r.key, { hours: Math.min(24, num(e.target.value)) })} /></label>
                 </div>
               </li>
             ))}
