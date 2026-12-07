@@ -1,20 +1,20 @@
 # Titled Solar: six-month SEO plan
 
-Rankings cannot be guaranteed. Search volumes for the keywords below have not been checked: confirm them in Google Keyword Planner and Search Console. Many solar companies already operate in Port Harcourt, so start with specific phrases.
+Rankings cannot be guaranteed. Search volumes for the keywords below have not been checked: confirm them in Google Keyword Planner and Search Console. "Solar installation Nigeria" is a very competitive phrase. Start with the specific questions and product searches below, then add city pages (Lagos, Abuja, Nigeria and so on) once you have real projects to show in each.
 
 ## Target pages
 | Page | Main phrase | Also try |
 |---|---|---|
-| /solar-installation-port-harcourt | solar installation in Port Harcourt | solar installation cost Port Harcourt |
-| /inverter-installation-port-harcourt | inverter installation Port Harcourt | what size inverter do I need |
-| /lithium-battery-port-harcourt | lithium battery Port Harcourt | LiFePO4 battery price Port Harcourt |
-| /solar-panel-installation-port-harcourt | solar panel installation Port Harcourt | solar carport Port Harcourt |
-| /electrical-installation-port-harcourt | electrical installation Port Harcourt | distribution board installation |
-| /solar-maintenance-port-harcourt | inverter repair and maintenance Port Harcourt | why is my inverter battery draining |
+| /solar-installation-nigeria | solar installation in Nigeria | solar installation cost Nigeria |
+| /inverter-installation-nigeria | inverter installation Nigeria | what size inverter do I need |
+| /lithium-battery-nigeria | lithium battery Nigeria | LiFePO4 battery price Nigeria |
+| /solar-panel-installation-nigeria | solar panel installation Nigeria | solar carport Nigeria |
+| /electrical-installation-nigeria | electrical installation Nigeria | distribution board installation |
+| /solar-maintenance-nigeria | inverter repair and maintenance Nigeria | why is my inverter battery draining |
 
 ## Month 1
 - Deploy, verify the domain in Google Search Console and submit /sitemap.xml.
-- Create and verify a Google Business Profile with the same name, address and phone as the site.
+- Create and verify a Google Business Profile as a service-area business covering Nigeria, with the same name and phone as the site.
 - Review the wording on the six service pages and add details only you know (areas covered, process, warranty terms).
 - Make sure titledsolar.com.ng redirects to www.titledsolar.com.ng.
 

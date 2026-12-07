@@ -5,9 +5,9 @@ const clip = (n: string) => ({ video: `/videos/${n}.mp4`, image: `/videos/${n}.j
 const photo = (n: string) => ({ image: `/gallery/${n}.jpg` });
 
 export const homeServices: HomeMedia[] = [
-  { title: 'Solar Installation', text: 'Solar power systems for homes and businesses.', href: '/solar-installation-port-harcourt', ...clip('wa0031') },
-  { title: 'Inverter Installation', text: 'Inverters matched to your power needs.', href: '/inverter-installation-port-harcourt', ...photo('ts-36') },
-  { title: 'Lithium Batteries', text: 'Energy storage for dependable backup power.', href: '/lithium-battery-port-harcourt', ...clip('wa0025') },
+  { title: 'Solar Installation', text: 'Solar power systems for homes and businesses.', href: '/solar-installation-nigeria', ...clip('wa0031') },
+  { title: 'Inverter Installation', text: 'Inverters matched to your power needs.', href: '/inverter-installation-nigeria', ...photo('ts-36') },
+  { title: 'Lithium Batteries', text: 'Energy storage for dependable backup power.', href: '/lithium-battery-nigeria', ...clip('wa0025') },
 ];
 
 export const homeProducts: HomeMedia[] = [

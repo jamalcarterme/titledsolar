@@ -7,6 +7,6 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await seoProducts();
-  const paths = ['', '/about', '/products', '/services', '/projects', '/contact', ...landings.map((l) => `/${l.slug}`), ...products.filter((p) => p.published).map((p) => `/products/${p.slug}`)];
+  const paths = ['', '/about', '/products', '/services', '/projects', '/contact', '/load-calculator', ...landings.map((l) => `/${l.slug}`), ...products.filter((p) => p.published).map((p) => `/products/${p.slug}`)];
   return paths.map((path) => ({ url: `${SITE_URL}${path}` }));
 }

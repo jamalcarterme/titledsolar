@@ -10,7 +10,7 @@ export function ContactView() {
   const rows = [
     { icon: Phone, label: 'Phone', value: b.phone, href: telLink(b.phone) },
     { icon: MessageCircle, label: 'WhatsApp', value: b.whatsapp, href: waLink(b.whatsapp) },
-    { icon: MapPin, label: 'Office', value: b.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}` },
+    { icon: MapPin, label: 'Head office', value: b.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}` },
     { icon: Facebook, label: 'Facebook', value: c.facebookName, href: c.facebookUrl },
   ].filter((r) => r.href);
   return (

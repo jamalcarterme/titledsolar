@@ -35,6 +35,7 @@ export default function Page({ params }: { params: { topic: string } }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/contact" className="btn-primary">Request a Quote</Link>
             <Link href="/projects" className="btn-outline">See our projects</Link>
+            {['inverter-installation-nigeria', 'lithium-battery-nigeria', 'solar-installation-nigeria'].includes(l.slug) && <Link href="/load-calculator" className="btn-outline">Calculate my load</Link>}
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

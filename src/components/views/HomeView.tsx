@@ -134,6 +134,17 @@ export function HomeView() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="wrap flex flex-col items-start gap-5 rounded-2xl bg-midnight p-8 md:flex-row md:items-center md:justify-between md:p-12">
+          <div>
+            <span className="eyebrow !text-sun">Free tool</span>
+            <h2 className="text-2xl font-bold !text-white md:text-3xl">Not sure what size inverter you need?</h2>
+            <p className="mt-2 max-w-xl text-slate-300">Add your appliances, including air conditioners, and get an estimated inverter size and battery capacity in a minute.</p>
+          </div>
+          <Link href="/load-calculator" className="btn-primary shrink-0">Use the load calculator</Link>
+        </div>
+      </section>
+
       <WhyChooseUs />
       <ContactCta />
     </>

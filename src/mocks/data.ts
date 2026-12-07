@@ -67,10 +67,10 @@ export const services: Service[] = [
 
 export const content: SiteContent = {
   heroHeading: 'Reliable solar power, properly installed.',
-  heroDescription: 'Solar, inverter, lithium battery and electrical solutions from Port Harcourt.',
+  heroDescription: 'Solar, inverter, lithium battery and electrical solutions for homes and businesses across Nigeria.',
   heroVideo: '/videos/hero.mp4', heroImage: '/videos/hero-poster.jpg',
   aboutTitle: 'Power you can plan around',
-  aboutBody: 'Titled Solar and Electrical Services Limited is a Nigerian solar energy and electrical solutions company based in Port Harcourt. We supply equipment and install solar, inverter, battery and electrical systems.',
+  aboutBody: 'Titled Solar and Electrical Services Limited is a Nigerian solar energy and electrical solutions company serving customers nationwide. We supply equipment and install solar, inverter, battery and electrical systems.',
   aboutImage: m('p8-a'),
   mission: 'To deliver dependable, well-installed solar and electrical solutions that put the customer first.',
   vision: 'To be a trusted name in clean, reliable power.',
@@ -78,13 +78,13 @@ export const content: SiteContent = {
   ctaHeading: 'Tell us what you need to power', ctaText: 'Call, chat on WhatsApp or send a request and we will discuss the right system.',
   footerText: 'Solar energy and electrical solutions.',
   facebookName: 'Titled Solar', facebookUrl: 'https://www.facebook.com/search/top?q=Titled%20Solar', instagramUrl: '',
-  seoTitle: 'Titled Solar | Solar & Electrical Services in Port Harcourt',
-  seoDescription: 'Solar panels, inverters, lithium batteries and electrical installation by Titled Solar and Electrical Services Limited, Port Harcourt.',
+  seoTitle: 'Titled Solar | Solar & Electrical Services in Nigeria',
+  seoDescription: 'Solar panels, inverters, lithium batteries and electrical installation by Titled Solar and Electrical Services Limited, serving customers nationwide.',
 };
 
 export const branding: Branding = {
   companyName: 'Titled Solar and Electrical Services Limited', shortName: 'Titled Solar',
-  phone: '08037325181', whatsapp: '08037325181', email: '',
+  phone: '08027508423', whatsapp: '08037325181', email: '',
   address: '#31 Ede Street, Ogbunabali, Port Harcourt, Rivers State, Nigeria',
   logo: '', favicon: '/brand/favicon.png', primary: '#092B70', secondary: '#FF7900', accent: '#FFB51B',
 };

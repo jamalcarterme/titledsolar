@@ -15,9 +15,9 @@ const business = {
   logo: `${SITE_URL}/brand/logo.png`,
   image: `${SITE_URL}/videos/hero-poster.jpg`,
   description: content.seoDescription,
-  telephone: '+2348037325181',
+  telephone: '+2348027508423',
   address: { '@type': 'PostalAddress', streetAddress: '#31 Ede Street, Ogbunabali', addressLocality: 'Port Harcourt', addressRegion: 'Rivers State', addressCountry: 'NG' },
-  areaServed: 'Port Harcourt',
+  areaServed: { '@type': 'Country', name: 'Nigeria' },
 };
 
 export default function SiteLayout({ children }: { children: ReactNode }) {

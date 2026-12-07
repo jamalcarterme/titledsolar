@@ -6,7 +6,7 @@ import { Suspense } from 'react';
 import { PageHero } from '@/components/layout/PageHero';
 import { Catalogue } from '@/components/views/Catalogue';
 
-export const metadata: Metadata = pageMeta('/products', 'Solar Panels, Inverters and Batteries in Port Harcourt', 'Browse solar panels, lithium batteries, inverters and electrical equipment, then request a quote or enquire on WhatsApp.');
+export const metadata: Metadata = pageMeta('/products', 'Solar Panels, Inverters and Batteries in Nigeria', 'Browse solar panels, lithium batteries, inverters and electrical equipment, then request a quote or enquire on WhatsApp.');
 
 export default async function Page() {
   const products = (await seoProducts()).filter((x) => x.published);

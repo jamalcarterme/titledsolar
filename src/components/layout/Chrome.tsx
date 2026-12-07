@@ -107,6 +107,7 @@ export function Footer() {
         </address>
       </div>
       <nav aria-label="Popular services" className="wrap mt-10 flex flex-wrap gap-x-5 gap-y-2">
+        <Link href="/load-calculator" className="font-semibold text-sun hover:underline">Inverter Load Calculator</Link>
         {landings.map((l) => <Link key={l.slug} href={`/${l.slug}`} className="hover:text-sun">{l.title}</Link>)}
       </nav>
       <p className="wrap mt-6 border-t border-white/10 pt-6 text-xs text-slate-400">© {new Date().getFullYear()} {b.companyName} · <Link href={owner.href} className="underline hover:text-sun">{owner.label}</Link></p>
