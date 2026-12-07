@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
 import { branding, content } from '@/mocks/data';
+import { CALL_NUMBER, WHATSAPP_NUMBER } from '@/lib/format';
 import { api } from '@/services';
 import type { Branding, SiteContent } from '@/types';
 
@@ -16,7 +17,7 @@ export const useSiteStore = create<SiteState>((set, get) => ({
     if (get().loaded && !force) return;
     try {
       const [c, b] = await Promise.all([api.content.get(), api.branding.get()]);
-      set({ content: c, branding: b, loaded: true });
+      set({ content: c, branding: { ...b, phone: CALL_NUMBER, whatsapp: WHATSAPP_NUMBER }, loaded: true });
     } catch { set({ loaded: true }); }
   },
 }));

@@ -6,3 +6,7 @@ export const availabilityLabel: Record<Availability, string> = { in_stock: 'In s
 export const intl = (phone: string) => phone.replace(/\D/g, '').replace(/^0/, '234');
 export const telLink = (phone: string) => `tel:+${intl(phone)}`;
 export const waLink = (phone: string, text = 'Hello Titled Solar, I would like to make an enquiry.') => `https://wa.me/${intl(phone)}?text=${encodeURIComponent(text)}`;
+
+/** Calls only / WhatsApp only. Enforced site-wide so stale backend values cannot override them. */
+export const CALL_NUMBER = '08027508423';
+export const WHATSAPP_NUMBER = '08037325181';
